@@ -175,6 +175,8 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
 .quiz .opts{display:grid;gap:8px;margin-top:12px}.quiz .opts .btn{justify-content:flex-start;text-align:left}
 .quiz .opts .btn.qok{background:var(--gold);border-color:var(--gold);color:#2A2420}.quiz .opts .btn.qno{text-decoration:line-through;opacity:.65}
 @media (max-width:560px){.ent:has(.acts){grid-template-columns:1fr}.ent .acts{grid-template-columns:repeat(4,auto);justify-content:start}}
+#syncBtn[data-st=warn]{border-color:var(--gold);color:var(--goldink)}
+@media (max-width:560px){#syncBtn{max-width:150px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -182,6 +184,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
  <div class="top">
   <a class="brand" href="#thu-vien"><div class="plate" id="logoCat" style="width:40px;height:40px"></div><span>Thư viện của em Bảo</span></a>
   <a class="pill" id="chip" href="#hen-gio" hidden></a>
+  <button class="pill" id="syncBtn" hidden>☁ Đồng bộ</button>
   <button class="pill" id="romaBtn" aria-pressed="true">Romaji</button>
  </div>
  <nav aria-label="Mục chính">
@@ -411,6 +414,72 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+/* ---------- Google Drive sync (tiến độ dùng chung giữa các máy) ---------- */
+const SYNC={cid:'521758876566-vp37hhontcovb2gr4f16981p8p6gu9hh.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive.appdata',file:'tvb-progress.json',skip:['tvb-sync','tvb-sync-meta']};
+const syncOK=/github\.io$/.test(location.hostname);
+const syncSt=store.get('tvb-sync',{on:false,last:0});
+const syncMeta=store.get('tvb-sync-meta',{});
+let gTok=null,gExp=0,gFileId=null,syncTimer=null,syncBusy=false,syncErr='';
+try{const t=JSON.parse(sessionStorage.getItem('tvb-tok')||'null');if(t&&t.e>Date.now()){gTok=t.t;gExp=t.e}}catch(e){}
+const rawSet=store.set;
+// every saved change gets a time stamp, so two devices can be merged key by key
+store.set=(k,v)=>{rawSet(k,v);if(!k.startsWith('tvb-')||SYNC.skip.includes(k))return;syncMeta[k]=Date.now();rawSet('tvb-sync-meta',syncMeta);if(syncSt.on)schedPush()};
+function localData(){const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('tvb-')&&!SYNC.skip.includes(k))d[k]=JSON.parse(localStorage.getItem(k))}}catch(e){}return d}
+// review cards: keep the card that has been reviewed more often (then the later due date)
+function mergeSrs(a,b){const o={...a};for(const k in b){const x=o[k],y=b[k];if(!x||(y.n||0)>(x.n||0)||((y.n||0)===(x.n||0)&&(y.due||'')>(x.due||'')))o[k]=y}return o}
+function mergeAll(rem){const L=localData(),R=rem.data||{},RM=rem.meta||{},out={},om={};let changed=false;
+ new Set([...Object.keys(L),...Object.keys(R)]).forEach(k=>{let v;
+  if(k==='tvb-srs'&&L[k]&&R[k])v=mergeSrs(L[k],R[k]);
+  else if(!(k in R))v=L[k];else if(!(k in L))v=R[k];
+  else v=(RM[k]||0)>(syncMeta[k]||0)?R[k]:L[k];
+  out[k]=v;om[k]=Math.max(RM[k]||0,syncMeta[k]||0);
+  if(JSON.stringify(v)!==JSON.stringify(L[k])){changed=true;rawSet(k,v)}});
+ Object.assign(syncMeta,om);rawSet('tvb-sync-meta',syncMeta);
+ return{changed,payload:{v:1,updated:Date.now(),data:out,meta:om}}}
+async function gfetch(url,opt={}){const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+gTok}});
+ if(r.status===401||r.status===403){gTok=null;gExp=0;try{sessionStorage.removeItem('tvb-tok')}catch(e){}throw new Error('auth')}
+ if(!r.ok)throw new Error('http '+r.status);return r}
+async function findFile(){if(gFileId)return gFileId;const q=encodeURIComponent(`name='${SYNC.file}'`);
+ const j=await(await gfetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id)`)).json();
+ gFileId=j.files&&j.files[0]?j.files[0].id:null;return gFileId}
+async function readRemote(){const id=await findFile();if(!id)return null;return(await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).json()}
+async function writeRemote(p){const body=JSON.stringify(p),id=await findFile();
+ if(id)return gfetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+ const b='tvb'+Math.random().toString(36).slice(2);
+ const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:SYNC.file,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+ gFileId=(await(await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp})).json()).id}
+const tokOK=()=>gTok&&Date.now()<gExp;
+async function syncNow(){if(syncBusy||!tokOK())return paintSync();syncBusy=true;syncErr='';paintSync();
+ try{const rem=await readRemote();const res=rem?mergeAll(rem):{changed:false,payload:{v:1,updated:Date.now(),data:localData(),meta:{...syncMeta}}};
+  await writeRemote(res.payload);syncSt.last=Date.now();rawSet('tvb-sync',syncSt);
+  if(res.changed){toast('Đã lấy tiến độ mới từ Google Drive, app tải lại…');setTimeout(()=>location.reload(),1200)}}
+ catch(e){syncErr=e.message==='auth'?'Cần đăng nhập lại':'Chưa đồng bộ được, thử lại sau'}
+ syncBusy=false;paintSync()}
+function schedPush(){clearTimeout(syncTimer);paintSync();syncTimer=setTimeout(()=>{tokOK()?syncNow():paintSync()},4000)}
+function loadGIS(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function getToken(){return new Promise((ok,no)=>{if(!(window.google&&google.accounts&&google.accounts.oauth2))return no(new Error('gis'));
+ const c=google.accounts.oauth2.initTokenClient({client_id:SYNC.cid,scope:SYNC.scope,
+  callback:r=>{if(r.error)return no(r);gTok=r.access_token;gExp=Date.now()+(Number(r.expires_in||3600)-60)*1000;try{sessionStorage.setItem('tvb-tok',JSON.stringify({t:gTok,e:gExp}))}catch(e){}ok()},
+  error_callback:e=>no(e)});
+ c.requestAccessToken({prompt:syncSt.on?'':'consent'})})}
+function paintSync(){const b=$('#syncBtn');if(!b)return;b.hidden=!syncOK;if(!syncOK)return;
+ const hm=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+ let txt,st='';
+ if(!syncSt.on){txt='☁ Đồng bộ';b.title='Đăng nhập Google để dùng chung tiến độ giữa PC và iPad'}
+ else if(syncBusy){txt='☁ Đang đồng bộ…'}
+ else if(syncErr){txt='☁ '+syncErr;st='warn'}
+ else if(!tokOK()){txt='☁ Bấm để đồng bộ';st='warn';b.title='Phiên đăng nhập Google đã hết, bấm để đồng bộ tiếp'}
+ else{txt=syncSt.last?'☁ Đã lưu '+hm(syncSt.last):'☁ Đồng bộ';b.title='Tiến độ đang được lưu vào Google Drive. Bấm để đồng bộ ngay'}
+ b.textContent=txt;b.dataset.st=st}
+if(syncOK){loadGIS().catch(()=>{syncErr='Không tải được Google';paintSync()});
+ $('#syncBtn').onclick=async()=>{if(tokOK())return syncNow();
+  try{await getToken();syncSt.on=true;rawSet('tvb-sync',syncSt);await syncNow()}
+  catch(e){syncErr=(e&&(e.type==='popup_closed'||e.error==='access_denied'))?'Chưa đăng nhập':'Đăng nhập lỗi, thử lại';paintSync()}};
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncSt.on&&tokOK()&&syncTimer){clearTimeout(syncTimer);syncTimer=null;syncNow()}});
+ setInterval(paintSync,60000);
+ if(syncSt.on&&tokOK())setTimeout(syncNow,800)}
+paintSync();
+
 
 /* ---------- ねこ先生 ---------- */
 const I='#2A2420',G='#B08A4A',K='#F6F0E4',P='#E8DFCF',B='#D9A88E';

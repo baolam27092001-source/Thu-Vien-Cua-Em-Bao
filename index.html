@@ -218,7 +218,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
  </div>
  <h2>Kệ sách</h2>
  <div class="shelf" id="shelf"></div>
- <p class="note">Bản mẫu: tiến độ trên các kệ là số giả để xem giao diện.</p>
+ <p class="note">Thanh tiến độ tính từ việc học thật của ông: bài đã xong, thẻ đã đưa vào ôn, đề đã làm.</p>
 </section>
 
 <section class="view" id="lo-trinh">
@@ -227,7 +227,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
  <div id="modeKn" hidden>
   <p class="tag" style="margin:0 0 16px">8 kỹ năng, mỗi kỹ năng có các bước từ số 0 tới N4. Học đều các kỹ năng, kỹ năng nào lâu chưa luyện sẽ hiện ở màn hình chính.</p>
   <div class="two"><div class="skills" id="skills"></div><div class="card" id="skillBox"></div></div>
-  <p class="note">Bản mẫu: ngày luyện gần nhất và vài bước đã xong là số giả để xem giao diện.</p>
+  <p class="note">Ngày luyện gần nhất tự cập nhật khi ông học trong app. Các bước có thể tự bấm đánh dấu.</p>
  </div>
  <div id="modeBai">
  <p class="tag" style="margin:0 0 16px">Học theo thứ tự từ trên xuống. Mỗi bài trộn chữ, từ vựng, kanji, ngữ pháp và giao tiếp. Chạm vào một bài để xem bài đó gồm gì.</p>
@@ -235,7 +235,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
   <div id="road"></div>
   <div class="card" id="lesson" style="position:sticky;top:150px"></div>
  </div>
- <p class="note">Thứ tự bài dựa theo cách sắp bài thường gặp trong các giáo trình như Minna no Nihongo. Bản mẫu: bài 1 đánh dấu xong sẵn, chỉ bài 1 và bài 9 vào học được.</p>
+ <p class="note">Thứ tự bài dựa theo cách sắp bài thường gặp trong các giáo trình như Minna no Nihongo. Bài xong khi ông đạt bài kiểm tra cuối bài, hoặc tự đánh dấu.</p>
  </div>
 </section>
 
@@ -248,7 +248,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
   <h2>Truyện miễn phí do người Nhật viết</h2>
   <p class="tag" style="margin:-6px 0 10px">Truyện có bản quyền của tác giả nên app không chép vào, chỉ để link. Cấp 0 tương ứng N5.</p>
   <div class="row"><a class="btn" href="https://tadoku.org/japanese/en/graded-readers-en" target="_blank" rel="noopener">Tadoku Supporters: sách miễn phí cấp 0–5</a><a class="btn" href="https://tadoku.org/japanese/en/other-grs-en" target="_blank" rel="noopener">Các bộ truyện miễn phí khác</a></div>
-  <p class="note">3 truyện phỏng theo tác phẩm đã hết bản quyền và 1 truyện tui tự viết. Câu chữ đều do tui viết lại, chưa có người bản xứ kiểm tra.</p>
+  <p class="note">Truyện phỏng theo cổ tích, ngụ ngôn và tác phẩm đã hết bản quyền, cùng vài truyện tui tự viết. Câu chữ đều do tui viết lại, chưa có người bản xứ kiểm tra.</p>
  </div>
  <div id="docRead" hidden>
   <button class="back" id="docBack">← Góc đọc</button>
@@ -339,7 +339,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
 <section class="view" id="kana">
  <a class="back" href="#thu-vien">← Thư viện</a>
  <h1>Kana · <span class="jp">ひらがな</span></h1>
- <p class="tag" style="margin:0 0 16px">Chạm vào chữ để xem cách đọc và nghe phát âm. Bản mẫu có 5 hàng đầu.</p>
+ <p class="tag" style="margin:0 0 16px">Chạm vào chữ để xem cách đọc và nghe phát âm.</p>
  <div class="two"><div class="kgrid" id="kgrid"></div><div class="card" id="kfocus" style="text-align:center"></div></div>
 </section>
 
@@ -357,7 +357,7 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
  <label for="q" class="tag">Gõ tiếng Nhật, romaji hoặc tiếng Việt</label>
  <input id="q" type="search" placeholder="ví dụ: ga, eki, 駅, ban ve" autocomplete="off" style="margin:8px 0 6px">
  <div id="dres"></div>
- <p class="note">Bản mẫu có <span id="dictN">0</span> từ. Từ trên trình độ N4 hiện nghĩa tiếng Anh, có nhãn EN.</p>
+ <p class="note">Từ điển có <span id="dictN">0</span> từ: từ N5, N4, từ phổ biến và từ theo chủ đề.</p>
 </section>
 
 <section class="view" id="giao-tiep">
@@ -414,6 +414,9 @@ mark{background:var(--gold);color:#2A2420;border-radius:3px;padding:0 1px}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="lib/pop.js"></script>
+<script src="lib/data/core.js?v=1212"></script>
+<script src="lib/data/stories.js?v=1212"></script>
+<script src="lib/data/extra.js?v=1212"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -585,16 +588,17 @@ const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').repla
 /* ---------- review (spaced repetition) ---------- */
 const DAY=864e5,dstr=t=>new Date(t).toLocaleDateString('sv'),todayS=()=>dstr(Date.now()),addDays=n=>dstr(Date.now()+n*DAY);
 let srs=store.get('tvb-srs',null);
-if(!srs){srs={};[0,3,4,2,18,5].forEach(i=>{const d=dict[i];srs[d.w]={w:d.w,k:d.k,r:d.r,m:d.m,hv:d.hv,iv:0,ef:2.5,due:todayS(),n:0}})}
+if(!srs)srs={};
 const saveSrs=()=>store.set('tvb-srs',srs);
 let queue=[],flipped=false,sesDone=0,sesOk=0;
 const dueCards=()=>Object.values(srs).filter(c=>c.due<=todayS()).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);
+const dueKeys=()=>Object.keys(srs).filter(k=>srs[k].due<=todayS()).sort((a,b)=>srs[a].due<srs[b].due?-1:srs[a].due>srs[b].due?1:0);
 function nextIv(c,g){if(g===0)return 0;if(g===1)return Math.max(1,Math.round((c.iv||0)*1.2));if(g===2)return c.iv===0?1:c.iv===1?3:Math.round(c.iv*c.ef);return c.iv===0?3:Math.round(Math.max(c.iv,1)*c.ef*1.3)}
 const ivTxt=n=>n===0?'ôn lại ngay':n<30?n+' ngày':Math.round(n/30)+' tháng';
 function catSay(state,jp,vi){$('#revCat').innerHTML=cat(state);$('#revSay').innerHTML=`<span class="jp" style="font-size:17px;font-weight:700">${jp}</span><br>${vi}`}
-function grade(g){const c=srs[queue[0]],iv=nextIv(c,g);
+function grade(g){const qk=queue[0],c=srs[qk],iv=nextIv(c,g);
  c.ef=Math.min(3,Math.max(1.3,c.ef+[-0.2,-0.15,0,0.15][g]));c.iv=iv;c.n++;c.due=addDays(iv);saveSrs();
- queue.shift();sesDone++;if(g>0)sesOk++;if(g===0)queue.push(c.w);
+ queue.shift();sesDone++;if(g>0)sesOk++;if(g===0)queue.push(qk);
  catSay(...[['ok','大丈夫','Không sao, lát nữa gặp lại thẻ này.'],['hi','がんばりましょう','Hơi khó, vài hôm nữa ôn lại.'],['good','よくできました','Giỏi lắm.'],['good','すごい！','Dễ quá ha, để lâu hơn mới ôn lại.']][g]);
  flipped=false;paintRev()}
 function paintRev(){
@@ -611,7 +615,7 @@ function paintRev(){
  if(flipped){$('#fSay').onclick=()=>say(d.k||d.w);$$('#flash .grades button').forEach(b=>b.onclick=()=>grade(+b.dataset.g))}
  else $('#flip').onclick=()=>{flipped=true;paintRev();say(d.k||d.w)}}
 function addDeck(list){let n=0;list.forEach(d=>{if(!srs[d.w]){srs[d.w]={w:d.w,k:d.k||'',r:d.r||'',m:d.m,hv:d.hv||'',iv:0,ef:2.5,due:todayS(),n:0};queue.push(d.w);n++}});if(n)saveSrs();paintRev();return n}
-queue=dueCards().map(c=>c.w);catSay('hi','はじめましょう','Bắt đầu ôn nhé.');paintRev();
+queue=dueKeys();catSay('hi','はじめましょう','Bắt đầu ôn nhé.');paintRev();
 
 
 /* ---------- dictionary ---------- */
@@ -621,7 +625,7 @@ function entClick(e){const b=e.target.closest('button');if(!b)return;if(b.datase
 function paintDict(){
  const q=fold($('#q').value.trim());
  const res=q?dict.filter(d=>[d.w,d.k,fold(d.r.replace('ō','o')),fold(d.m),fold(d.hv)].some(x=>x.includes(q))):dict.slice(0,6);
- $('#dres').innerHTML=(q?'':'<p class="tag">Gợi ý:</p>')+(res.length?res.map(ent).join(''):`<p>Chưa có từ “${esc($('#q').value)}” trong bản mẫu.</p>`)}
+ $('#dres').innerHTML=(q?'':'<p class="tag">Gợi ý:</p>')+(res.length?res.map(ent).join(''):`<p>Chưa có từ “${esc($('#q').value)}” trong từ điển.</p>`)}
 $('#q').oninput=paintDict;
 $('#dres').onclick=entClick;
 paintDict();$('#dictN').textContent=dict.length;
@@ -675,6 +679,7 @@ const STORIES=[
   ['そのとき=ngay lúc đó|、|糸{いと}|が|切{き}れて=đứt|、|カンダタ|は|また=lại|地獄{じごく}|へ|落{お}ちてしまいました=rơi mất|。','Ngay lúc đó, sợi tơ đứt, và Kandata lại rơi xuống địa ngục.'],
   ['お釈迦様{しゃかさま}|は|悲{かな}しそうな顔{かお}をして=với vẻ mặt buồn bã|、|また|歩{ある}いていきました=bước tiếp đi|。','Đức Phật với vẻ mặt buồn bã, lại tiếp tục bước đi.']],
  q:[['カンダタは昔{むかし}、何{なに}を助{たす}けましたか。','Ngày trước Kandata đã cứu gì?',['犬{いぬ}','くも','人{ひと}'],1],['カンダタは下{した}の人{ひと}たちに何{なん}と言{い}いましたか。','Kandata đã nói gì với những người bên dưới?',['「ありがとう」','「がんばれ」','「下{お}りろ」'],2],['最後{さいご}に、カンダタはどこへ落{お}ちましたか。','Cuối cùng Kandata rơi xuống đâu?',['地獄{じごく}','極楽{ごくらく}','池{いけ}'],0]]}];
+STORIES.push(...(window.__ST||[]).filter(x=>!STORIES.some(y=>y.id===x.id)));
 const rubyH=t=>t.replace(/([一-鿿々ヶ]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plainT=t=>t.replace(/\{[^}]+\}/g,'');
 const kanaT=t=>t.replace(/([一-鿿々ヶ]+)\{([^}]+)\}/g,'$2');
@@ -682,7 +687,7 @@ const toks=s=>s.split('|').map(x=>{const i=x.indexOf('=');return i<0?{t:x}:{t:x.
 let furi=store.get('tvb-furi',true),viOn=false,curStory=null,qAns={};
 let readDone=new Set(store.get('tvb-read',[]));
 function paintDocList(){
- $('#docList').innerHTML=STORIES.map((st,i)=>`<button class="book" data-i="${i}"><span class="g jp" style="font-size:22px">${['桃','亀','鼓','糸'][i]}</span><b class="jp" style="font-family:var(--jp);font-size:19px">${rubyH(st.t)}</b><span>${st.vi}</span><span class="tag">${st.src}</span><span class="tag" style="margin-top:auto"><span class="lv" style="margin:0 6px 0 0">${st.lv}</span>${st.s.length} câu${readDone.has(st.id)?' · Đã đọc':''}</span></button>`).join('')}
+ $('#docList').innerHTML=STORIES.map((st,i)=>`<button class="book" data-i="${i}"><span class="g jp" style="font-size:22px">${(plainT(st.t).match(/[一-鿿]/)||[plainT(st.t)[0]])[0]}</span><b class="jp" style="font-family:var(--jp);font-size:19px">${rubyH(st.t)}</b><span>${st.vi}</span><span class="tag">${st.src}</span><span class="tag" style="margin-top:auto"><span class="lv" style="margin:0 6px 0 0">${st.lv}</span>${st.s.length} câu${readDone.has(st.id)?' · Đã đọc':''}</span></button>`).join('')}
 function paintStory(){
  const st=STORIES[curStory];
  $('#docBody').classList.toggle('furi-off',!furi);$('#docBody').classList.toggle('vi-on',viOn);
@@ -984,14 +989,14 @@ const L=[
  {t:'Kính ngữ cơ bản',s:'お～になる, お～します',p:[['Ngữ pháp','Tôn kính ngữ, khiêm nhường ngữ cơ bản'],['Giao tiếp','Nói chuyện với cấp trên, khách hàng']]},
  {t:'Ôn tập và thi thử N4',s:'Đề có bấm giờ',p:[['Ôn tập','Từ vựng, kanji, ngữ pháp N4'],['Thi thử','Một đề đủ cấu trúc, chấm điểm từng phần']]}];
 const stages={0:'Chặng 1 · Bảng chữ cái',5:'Chặng 2 · Trình độ N5',16:'Chặng 3 · Trình độ N4'};
-let done=new Set(store.get('tvb-done',[0])),lSel=null;
+let done=new Set(store.get('tvb-done',[])),lSel=null;
 const curL=()=>{for(let i=0;i<L.length;i++)if(!done.has(i))return i;return L.length-1};
 function paintRoad(){
  const c=curL();if(lSel===null)lSel=c;
  $('#road').innerHTML=L.map((l,i)=>(stages[i]?`<div class="stage">${stages[i]}</div>`:'')+`<button class="les${done.has(i)?' done':''}${i===c?' cur':''}" aria-pressed="${i===lSel}" data-i="${i}"><span class="n">${i+1}</span><span><b>${l.t}</b><small>${l.s}</small></span><span class="tag">${done.has(i)?'Xong':i===c?'Đang học':''}</span></button>`).join('');
  const l=L[lSel];
- $('#lesson').innerHTML=`<div class="tag">Bài ${lSel+1}</div><h2 style="margin:2px 0 0">${l.t}</h2><ul class="parts">${l.p.map(([a,b])=>`<li><b>${a}</b><span class="jp" style="font-family:inherit">${b}</span></li>`).join('')}</ul><div class="row">${l.to?`<a class="btn pri" href="#${l.to}">Vào học</a>`:`<button class="btn" id="lNo">Vào học</button>`}<button class="btn" id="lDone">${done.has(lSel)?'Bỏ đánh dấu xong':'Đánh dấu xong'}</button></div>`;
- if($('#lNo'))$('#lNo').onclick=()=>toast('Nội dung bài này làm ở giai đoạn 1, bản mẫu chưa có.');
+ $('#lesson').innerHTML=`<div class="tag">Bài ${lSel+1}</div><h2 style="margin:2px 0 0">${l.t}</h2><ul class="parts">${l.p.map(([a,b])=>`<li><b>${a}</b><span class="jp" style="font-family:inherit">${b}</span></li>`).join('')}</ul><div class="row"><button class="btn pri" id="lGo">Vào học</button><button class="btn" id="lDone">${done.has(lSel)?'Bỏ đánh dấu xong':'Đánh dấu xong'}</button></div>`;
+ $('#lGo').onclick=()=>{if(window.TV&&TV.openLesson)TV.openLesson(lSel)};
  $('#lDone').onclick=()=>{done.has(lSel)?done.delete(lSel):done.add(lSel);store.set('tvb-done',[...done]);paintRoad()};
  $('#nextLesson').textContent=`Bài ${c+1} · ${L[c].t}`}
 $('#road').onclick=e=>{const b=e.target.closest('.les');if(!b)return;lSel=+b.dataset.i;paintRoad();if(matchMedia('(max-width:760px)').matches)$('#lesson').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -1008,7 +1013,7 @@ const SK=[
  {g:'書',t:'Viết',core:1,s:[['Viết tay kana',''],['Gõ tiếng Nhật trên máy',''],['Viết tay kanji','N5'],['Nhật ký 2–3 câu mỗi ngày',''],['Đoạn 5 câu về bản thân','N4']]},
  {g:'試',t:'Kỹ năng thi',core:0,s:[['Làm quen cấu trúc đề',''],['Đề thử có bấm giờ','N5'],['Mọi phần trên điểm tối thiểu','N5'],['Đề thử có bấm giờ','N4'],['Câu sai thành thẻ ôn','']]}];
 const ymd=d=>d.toLocaleDateString('sv'),ago=n=>ymd(new Date(Date.now()-n*864e5));
-const KS=store.get('tvb-skill',null)||{done:{0:[0,1],1:[0],2:[0],3:[0],5:[0]},last:{0:ago(0),1:ago(1),2:ago(2),3:ago(6),4:ago(4),5:ago(9),6:ago(3)}};
+const KS=(()=>{let k=store.get('tvb-skill',null);if(k&&!store.get('tvb-v2')&&JSON.stringify(k.done)==='{"0":[0,1],"1":[0],"2":[0],"3":[0],"5":[0]}')k=null;return k||{done:{},last:{}}})();
 const saveK=()=>store.set('tvb-skill',KS);
 let kSelS=0;
 const daysSince=i=>{const l=KS.last[i];if(!l)return Infinity;return Math.round((new Date(ymd(new Date()))-new Date(l))/864e5)};
@@ -1099,7 +1104,8 @@ const POSN={all:'Tất cả',n:'Danh từ',v:'Động từ',a:'Tính từ',r:'Ph
 const LBN={all:'Tất cả',5:'Có trong giáo trình N5',4:'Có trong N4',0:'Ngoài giáo trình'};
 const LBS={5:'N5',4:'N4',0:'Ngoài GT'};
 // add to dictionary so every popular word can be looked up
-{const have=new Set(dict.map(d=>d.w));POP.forEach(e=>{if(!have.has(e.w)&&e.p!=='g'){dict.push({w:e.w,k:e.r,r:e.ro,m:e.m,hv:e.hv,lv:e.lb?'N'+e.lb:'',note:'Từ phổ biến #'+e.rk})}});$('#dictN').textContent=dict.length}
+{const have=new Set(dict.map(d=>d.w));POP.forEach(e=>{if(!have.has(e.w)&&e.p!=='g'){have.add(e.w);dict.push({w:e.w,k:e.r,r:e.ro,m:e.m,hv:e.hv,lv:e.lb?'N'+e.lb:'',note:'Từ phổ biến #'+e.rk})}});
+ (window.__V||[]).forEach(v=>{if(!have.has(v[0])&&v[2]!=='g'){have.add(v[0]);dict.push({w:v[0],k:v[1],r:kana2roma(v[1],v[2]==='v'),m:v[4],hv:v[5],lv:v[8]?'N'+v[8]:'',note:''})}});$('#dictN').textContent=dict.length}
 const pbCfg=store.get('tvb-pop',{pos:'all',lb:'all'});let pbTp=null,pbG=0,pbQuiz=null;
 const pbHas=e=>!!(srs[e.w]||(e.r!==e.w&&srs[e.r]));
 const pbFilt=()=>POP.filter(e=>(pbCfg.pos==='all'||e.p===pbCfg.pos)&&(pbCfg.lb==='all'||String(e.lb)===String(pbCfg.lb)));
@@ -1170,10 +1176,12 @@ paintPB();
 const views=['thu-vien','lo-trinh','doc','bai-hat','nghe','chu-de','kana','on-tap','tu-dien','giao-tiep','hen-gio','pho-bien'];
 function route(){let h=location.hash.slice(1);if(!views.includes(h))h='thu-vien';
  $$('.view').forEach(v=>v.classList.toggle('on',v.id===h));
- const navv=['kana','chu-de','doc','bai-hat','nghe','pho-bien'].includes(h)?'thu-vien':h;$$('nav a').forEach(a=>a.dataset.v===navv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const navv=['kana','chu-de','doc','bai-hat','nghe','pho-bien','kanji','ngu-phap','thi-thu','nghe-de','cong-cu'].includes(h)?'thu-vien':h==='bai'?'lo-trinh':h;$$('nav a').forEach(a=>a.dataset.v===navv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
+window.TV={$,$$,store,esc,toast,say,speak,hush,cat,rubyH,plainT,kanaT,toks,get srs(){return srs},saveSrs,paintRev,resetQueue(){queue=dueKeys();flipped=false},dueCount:()=>dueKeys().length,todayS,addDays,dict,kana2roma,hira,closePop,views,route,books,L,done,paintRoad,STORIES,paintDocList,KS,saveK,paintSkills,loadScript,getTokenizer,fold,setTopic(t){tpSel=t;paintTp()}};
 }
 </script>
+<script src="lib/app2.js?v=1212"></script>
 </body>
 </html>
